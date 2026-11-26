@@ -48,6 +48,11 @@ Other environment agnostic settings can be changed in `config/app.php`.
 
 ## Layout
 
+O modelo Clube Novo da Nicolini usa o cabecalho do tema selecionado nos
+formatos A3, A4, A5 e A6, substituindo o selo e o titulo "OFERTA CLUBE".
+O QR Code e as informacoes da oferta sao mantidos. Sem tema, o cabecalho
+original permanece; A1 e A1H continuam sem cabecalho de tema.
+
 The app skeleton uses [Milligram](https://milligram.io/) (v1.3) minimalist CSS
 framework by default. You can, however, replace it with any other library or
 custom styles.

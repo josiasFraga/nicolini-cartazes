@@ -13,12 +13,19 @@ $precoclube = "<div class='definitive-price-container'><div class='definitive-pr
 
     <div class="space_top"></div>
 
-    <div class="item_container_whithout_space_top font_lilita_one">
+    <div class="item_container_whithout_space_top font_lilita_one<?= !empty($tema) ? ' clube-nicolini-com-tema' : '' ?>">
 
+        <?php if (!empty($tema)) : ?>
+        <div class="item_header clube-nicolini-tema">
+            <?= $this->Html->image($tema . '/' . $tamanhoCartaz . '/' . $dados_loja['logo'], ['fullBase' => true, 'class' => 'tema']); ?>
+        </div>
+        <?php endif; ?>
         <div class="bs_row h-100">
             <div class="col bs_column">
                 <div class="bs_flex bs_justify_between bs_column" style="flex: 1">
+                    <?php if (empty($tema)) : ?>
                     <?= $this->Html->image('clube/tag.webp', ['fullBase' => true, 'class' => 'clube-tag']); ?>
+                    <?php endif; ?>
                     <div class="product_name bs_pl"><?= $promocao->descricao_impressao ?></div>
                 </div>
                 <div class="bs_flex bs_align_items_center bs_pl" style="flex: 1">
@@ -32,7 +39,9 @@ $precoclube = "<div class='definitive-price-container'><div class='definitive-pr
                 </div>
             </div>
             <div class="col bs_column" style="flex: 2 !important;">
+                <?php if (empty($tema)) : ?>
                 <div class="folder_title font_lilita_one bs_red">OFERTA CLUBE</div>
+                <?php endif; ?>
                 <div class="club_section bs_pl bs_pr" style="flex: 1;">
 
                     <div class="club_section_container bs_column bs_flex">

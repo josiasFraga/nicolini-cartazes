@@ -15,10 +15,16 @@ $precoclube = "<div class='definitive-price-container'><div class='definitive-pr
 
     <div class="item_container_whithout_space_top font_lilita_one">
 
+        <?php if (!empty($tema)) : ?>
+        <div class="item_header clube-nicolini-tema">
+            <?= $this->Html->image($tema . '/' . $tamanhoCartaz . '/' . $dados_loja['logo'], ['fullBase' => true, 'class' => 'tema']); ?>
+        </div>
+        <?php else: ?>
         <div class="bs_row bs_justify_center">
             <?= $this->Html->image('clube/tag.webp', ['fullBase' => true, 'class' => 'clube-tag']); ?>
             <div class="folder_title font_lilita_one bs_aqlign_content_center bs_red">OFERTA<br>CLUBE</div>
         </div>
+        <?php endif; ?>
 
         <div class="bs_text_center">
             <div class="product_name"><?= $promocao->descricao_impressao ?></div>

@@ -3881,6 +3881,32 @@ div.definitive-price-container{
 
 
 /*------------------CLUBE NOVO---------------------- */
+.clube-novo .item_header.clube-nicolini-tema {
+    flex: none;
+    padding: 0;
+}
+
+.clube-novo .item_header.clube-nicolini-tema img.tema {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.A3.clube-novo .item_header.clube-nicolini-tema { height: 13em; }
+.A4.clube-novo .item_header.clube-nicolini-tema { height: 9em; }
+.A5.clube-novo .item_header.clube-nicolini-tema { height: 7em; }
+.A6.clube-novo .item_header.clube-nicolini-tema { height: 4em; }
+
+.clube-novo .clube-nicolini-com-tema {
+    display: flex;
+    flex-direction: column;
+}
+
+.clube-novo .clube-nicolini-com-tema > .bs_row {
+    height: auto !important;
+    min-height: 0;
+}
+
 /* A3 */
 .A3.clube-novo .vertical img.clube-tag {
     width: 13em;
