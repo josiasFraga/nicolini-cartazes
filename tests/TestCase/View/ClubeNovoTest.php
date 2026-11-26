@@ -8,6 +8,8 @@ use Cake\Core\Configure;
 use Cake\ORM\Entity;
 use Cake\Routing\Router;
 use Cake\View\View;
+use DOMDocument;
+use DOMXPath;
 use PHPUnit\Framework\TestCase;
 
 class ClubeNovoTest extends TestCase
@@ -66,7 +68,50 @@ class ClubeNovoTest extends TestCase
         }
     }
 
+    public function testA5GroupsTwoCompleteClubOffersPerSheet(): void
+    {
+        $view = $this->createView('A5', 'nicolini', 'black_friday_2023');
+        $view->set([
+            'gruposTamanhoCartaz' => array_fill(0, 6, new Entity([
+                'tipo_cartaz_slug' => 'clube-novo',
+                'VlrVenda' => 11.98,
+                'precoclube' => 10.99,
+                'descricao_impressao' => 'VINHO TRADICAO BRANCO SECO 1,450L',
+                'limite' => 8,
+                'un_medida' => 'UN',
+                'unidade' => 'UN',
+            ])),
+            'dimensoes_cartaz' => ['w' => 210, 'h' => 297, 'label' => 'A5'],
+            'dados_loja' => [
+                'class' => 'nicolini',
+                'logo' => 'nicolini.png',
+                'nome' => 'Nicolini',
+                'logo_style' => 'height: 60%; width: 100%;',
+            ],
+        ]);
+        $html = $view->render('Promocoes/cartazes', false);
+        $document = new DOMDocument();
+        $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new DOMXPath($document);
+        $pages = $xpath->query('//div[@class="page A5 clube-novo"]');
+
+        $this->assertCount(3, $pages);
+        foreach ($pages as $page) {
+            $this->assertCount(2, $xpath->query('./div[@class="row"]', $page));
+            $this->assertCount(2, $xpath->query('.//div[@class="item_header clube-nicolini-tema"]', $page));
+            $this->assertCount(2, $xpath->query('.//div[@class="club_qrcode bs_text_center"]/img', $page));
+            $this->assertCount(2, $xpath->query('.//h1[text()="PRECO NO CLUBE"]', $page));
+        }
+    }
+
     private function renderPoster(string $size, string $store, string $theme): string
+    {
+        $view = $this->createView($size, $store, $theme);
+        $folder = in_array($size, ['A5', 'A6']) ? '' : $size . '/';
+        return $view->element('folders/' . $folder . 'clube-novo');
+    }
+
+    private function createView(string $size, string $store, string $theme): View
     {
         $templates = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR;
         Configure::write('App.paths.templates', [$templates]);
@@ -91,7 +136,6 @@ class ClubeNovoTest extends TestCase
             'tamanhoCartaz' => $size,
             'tema' => $theme,
         ]);
-        $folder = in_array($size, ['A5', 'A6']) ? '' : $size . '/';
-        return $view->element('folders/' . $folder . 'clube-novo');
+        return $view;
     }
 }

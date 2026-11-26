@@ -4332,6 +4332,10 @@ div.definitive-price-container{
     width: 75%;
 }
 
+.A5.clube-novo .clube-nicolini-com-tema .club_qrcode {
+    padding-bottom: 0.5em !important;
+}
+
 .A5.clube-novo .item_header.atacadao {
     height: auto;
     flex: none;

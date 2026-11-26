@@ -52,6 +52,8 @@ O modelo Clube Novo da Nicolini usa o cabecalho do tema selecionado nos
 formatos A3, A4, A5 e A6, substituindo o selo e o titulo "OFERTA CLUBE".
 O QR Code e as informacoes da oferta sao mantidos. Sem tema, o cabecalho
 original permanece; A1 e A1H continuam sem cabecalho de tema.
+No A5 com tema, o espacamento inferior do bloco do QR Code e reduzido para
+que a oferta completa caiba no cartaz, mantendo dois cartazes por folha A4.
 
 The app skeleton uses [Milligram](https://milligram.io/) (v1.3) minimalist CSS
 framework by default. You can, however, replace it with any other library or
